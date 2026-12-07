@@ -1,0 +1,219 @@
+/* style.css — the game's chrome: the frame around the painted scene, the
+   dialogue box, the inventory strip, the objectives list and the clock.
+   Dark indigo and warm amber, the same palette as the painted scenes. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #070b1c;
+  color: #f5e6c0;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#game {
+  width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+
+#scene-wrap {
+  position: relative;
+  width: 1280px;
+  height: 640px;
+}
+
+#scene {
+  display: block;
+  width: 1280px;
+  height: 640px;
+  background: #0d1230;
+}
+
+#hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 16px;
+  pointer-events: none;
+}
+
+#room-name {
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #ffe9a8;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  margin: 0;
+}
+
+#clock {
+  font-size: 16px;
+  color: #ffe9a8;
+  background: rgba(10,14,30,0.72);
+  border: 1px solid rgba(255,215,102,0.4);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+#objectives {
+  position: absolute;
+  top: 56px;
+  right: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 10px 12px;
+  background: rgba(10,14,30,0.72);
+  border: 1px solid rgba(255,215,102,0.35);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 320px;
+}
+
+#objectives li.done { color: #9fd68a; }
+
+#dialogue {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 16px;
+  background: rgba(10,14,30,0.88);
+  border: 1px solid rgba(255,215,102,0.55);
+  border-radius: 10px;
+  padding: 14px 18px;
+  min-height: 84px;
+}
+
+#dialogue.hidden { display: none; }
+
+#speaker {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffd766;
+  margin: 0 0 6px 0;
+}
+
+#dialogue-text {
+  font-size: 18px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+#choices {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.choice {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  color: #f5e6c0;
+  background: #2a2438;
+  border: 1px solid #ffd766;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.choice:hover { background: #3a2f52; }
+
+#verb {
+  height: 28px;
+  line-height: 28px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-style: italic;
+  color: #cbb98a;
+  background: #0d1230;
+}
+
+#inventory {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 16px;
+  background: #101736;
+  border-top: 1px solid rgba(255,215,102,0.35);
+  min-height: 96px;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 104px;
+  padding: 8px 4px;
+  background: #1a1426;
+  border: 1px solid rgba(255,215,102,0.35);
+  border-radius: 8px;
+  color: #f5e6c0;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+.slot svg { width: 40px; height: 40px; }
+
+.slot-name { font-size: 12px; text-align: center; }
+
+.slot.selected {
+  border-color: #ffd766;
+  background: #3a2f1e;
+  box-shadow: 0 0 0 2px rgba(255,215,102,0.5);
+}
+
+.slot.empty {
+  border-style: dashed;
+  color: #8a7a5a;
+  cursor: default;
+}
+
+#win {
+  position: absolute;
+  left: 50%;
+  top: 90px;
+  transform: translateX(-50%);
+  width: 700px;
+  padding: 28px 32px;
+  background: rgba(10,14,30,0.88);
+  border: 1px solid rgba(255,215,102,0.6);
+  border-radius: 12px;
+  text-align: center;
+  z-index: 5;
+}
+
+#win.hidden { display: none; }
+
+#win h1 {
+  font-size: 44px;
+  color: #ffd766;
+  margin: 0 0 12px 0;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+}
+
+#win p {
+  font-size: 19px;
+  max-width: 640px;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+}
+
+#play-again {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  color: #101736;
+  background: #ffd766;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+}

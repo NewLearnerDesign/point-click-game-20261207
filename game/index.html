@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Last Ferry — a point and click game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+  <div id="scene-wrap">
+    <canvas id="scene" width="1280" height="640"></canvas>
+    <div id="hud-top">
+      <h1 id="room-name">Cottage Porch</h1>
+      <div id="clock">22:40 — ferry in 80 min</div>
+    </div>
+    <ul id="objectives"></ul>
+    <div id="dialogue" class="hidden">
+      <p id="speaker"></p>
+      <p id="dialogue-text"></p>
+      <div id="choices"></div>
+    </div>
+    <div id="win" class="hidden">
+      <h1>The Last Ferry Is Guided Home</h1>
+      <p>Mira lit the lamp, pulled the signal, and out on the black water a light answered. The ferry steers by Gull Rock tonight — and every night after, because one keeper kept her promise.</p>
+      <button id="play-again" type="button">Play again</button>
+    </div>
+  </div>
+  <div id="verb">Click a glowing spot to walk there. Tab cycles the spots, Enter uses one.</div>
+  <div id="inventory"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
